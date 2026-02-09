@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designer Photo Frame</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#eef6ff;
+}
+
+.page-wrapper{
+  max-width:1800px;
+  margin:auto;
+  background:#fff;
+  padding:20px;
+  border-radius:18px;
+  box-shadow:0 8px 25px rgba(0,0,0,.1);
+}
+
+.container{
+  display:flex;
+  gap:35px;
+}
+
+/* LEFT SIDE */
+.left-section{
+  display:flex;
+  gap:18px;
+  width:55%;
+}
+
+.thumb-column{
+  width:180px;
+  display:flex;
+  flex-direction:column;
+  gap:35px;
+  margin-left:40px;
+}
+
+.thumb{
+  width:100%;
+  height:140px;
+  border-radius:12px;
+  object-fit:cover;
+  cursor:pointer;
+  border:2px solid transparent;
+  box-shadow:0 3px 8px rgba(0,0,0,.15);
+  transition:.3s;
+}
+
+.thumb:hover,
+.thumb.active{
+  border-color:#0099ff;
+  transform:scale(1.05);
+}
+
+/* VIDEO THUMB */
+.video-thumb{
+  position:relative;
+  cursor:pointer;
+}
+
+.play-icon{
+  position:absolute;
+  top:45%;
+  left:45%;
+  transform:translate(-50%,-50%);
+  background:rgba(0,0,0,0.6);
+  color:#fff;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+}
+
+/* MAIN MEDIA */
+.zoom-container{
+  width:92%;
+  height:800px;
+  border-radius:18px;
+  margin-left:80px;
+  overflow:hidden;
+  box-shadow:10px 5px 15px rgba(0,0,0,.2);
+}
+
+.zoom-container img,
+.zoom-container video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .2s ease;
+  cursor:zoom-in;
+}
+
+.zoom-container:hover img{
+  transform:scale(1.8);
+}
+
+/* DOTS */
+.image-dots{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:12px;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  background:#ccc;
+  border-radius:50%;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.dot.active{
+  background:#0099ff;
+  transform:scale(1.4);
+}
+
+/* RIGHT SIDE */
+.right{
+  flex:5;
+}
+
+.product-title{
+  font-size:50px;
+  font-weight:bold;
+  margin-left:70px;
+}
+
+.final-price{
+  font-size:40px;
+  font-weight:700;
+  color:#0b8a0b;
+  margin-left:90px;
+}
+
+.sub-price-line{
+  font-size:25px;
+  margin-left:90px;
+}
+
+.old-price{
+  text-decoration:line-through;
+  color:#777;
+}
+
+.discount{
+  color:red;
+  font-weight:bold;
+  margin-left:20px;
+}
+
+.features{
+  margin:20px 0;
+  font-size:18px;
+  line-height:1.8;
+  margin-left:90px;
+}
+
+.button{
+  display:inline-block;
+  width:180px;
+  padding:14px;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  color:#fff;
+  cursor:pointer;
+  text-align:center;
+  text-decoration:none;
+  margin-left:90px;
+}
+
+.buy{ background:#ff9800; }
+.cart{ background:#1fbf4a; }
+
+/* MOBILE */
+@media(max-width:768px){
+  .container{ flex-direction:column; }
+  .left-section{ width:100%; flex-direction:column; align-items:center; }
+  .thumb-column{ flex-direction:row; width:100%; overflow-x:auto; }
+  .thumb{ width:70px; height:90px; }
+  .zoom-container{ width:100%; margin-left:0; height:350px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+  <div class="container">
+
+    <!-- LEFT -->
+    <div class="left-section">
+
+      <div class="thumb-column">
+        <img class="thumb active" src="https://i.postimg.cc/65hTFBnL/P4.jpg" onclick="showImage(0,this)">
+        <img class="thumb" src="https://i.postimg.cc/90CCBqxy/P5.jpg" onclick="showImage(1,this)">
+        <img class="thumb" src="https://i.postimg.cc/Hxdw7ZqR/Whats-App-Image-2025-12-26-at-5-06-17-PM.jpg" onclick="showImage(2,this)">
+
+        <!-- VIDEO THUMB -->
+        <div class="video-thumb thumb" onclick="showVideo(this)">
+          <img src="https://i.postimg.cc/65hTFBnL/P4.jpg" style="width:100%;height:100%;border-radius:12px;">
+          <div class="play-icon"><i class="fa-solid fa-play"></i></div>
+        </div>
+
+      </div>
+
+      <div>
+        <div class="zoom-container" id="mainMedia">
+          <img src="https://i.postimg.cc/65hTFBnL/P4.jpg" id="mainImage">
+        </div>
+
+        <div class="image-dots">
+          <div class="dot active" onclick="showImage(0)"></div>
+          <div class="dot" onclick="showImage(1)"></div>
+          <div class="dot" onclick="showImage(2)"></div>
+          <div class="dot" onclick="showVideo()"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <h2 class="product-title">Designer Photo Frame</h2>
+
+      <div class="final-price">₹500</div>
+
+      <div class="sub-price-line">
+        <span class="old-price">₹600</span>
+        <span class="discount">(17% OFF)</span>
+      </div>
+
+      <p class="features">
+        ✓ Perfect for Couples & Gifts<br>
+        ✓ Beautiful Warm Lighting<br>
+        ✓ Engraved Forever Memory
+      </p>
+
+      <a href="#" class="button buy">Buy Now</a><br><br>
+      <a href="#" class="button cart">Add to Cart</a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+const images = [
+  "https://i.postimg.cc/65hTFBnL/P4.jpg",
+  "https://i.postimg.cc/90CCBqxy/P5.jpg",
+  "https://i.postimg.cc/Hxdw7ZqR/Whats-App-Image-2025-12-26-at-5-06-17-PM.jpg"
+];
+
+const videoURL = "https://res.cloudinary.com/drdonj3dp/video/upload/v1/WhatsApp_Video_2025-12-26_at_4.21.50_PM_gjyz1v.mp4";
+
+function enableZoom(img){
+  img.addEventListener("mousemove", function(e){
+    const rect = this.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    this.style.transformOrigin = `${x}% ${y}%`;
+  });
+}
+
+/* SHOW IMAGE */
+function showImage(index, thumb=null){
+
+  document.getElementById("mainMedia").innerHTML =
+    `<img src="${images[index]}" id="mainImage">`;
+
+  enableZoom(document.getElementById("mainImage"));
+
+  updateActive(index, thumb);
+}
+
+/* SHOW VIDEO */
+function showVideo(thumb=null){
+
+  document.getElementById("mainMedia").innerHTML =
+    `<video src="${videoURL}" controls autoplay></video>`;
+
+  updateActive(3, thumb);
+}
+
+/* ACTIVE STATES */
+function updateActive(index, thumb){
+
+  document.querySelectorAll(".thumb").forEach(t=>t.classList.remove("active"));
+  if(thumb) thumb.classList.add("active");
+
+  document.querySelectorAll(".dot").forEach(d=>d.classList.remove("active"));
+  document.querySelectorAll(".dot")[index].classList.add("active");
+}
+
+/* ENABLE ZOOM FIRST LOAD */
+enableZoom(document.getElementById("mainImage"));
+
+</script>
+
+</body>
+</html>
